@@ -1,0 +1,9 @@
+.venv/
+.bootstrap/
+.python/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+data/raw/
+data/processed/
+.test-tmp/

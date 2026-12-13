@@ -1,0 +1,4 @@
+beautifulsoup4==4.13.4
+markdown-it-py==3.0.0
+pypdf==6.12.2
+pytest==8.4.2
