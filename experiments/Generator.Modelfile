@@ -1,0 +1,2 @@
+FROM qwen2.5:0.5b
+PARAMETER num_predict 192

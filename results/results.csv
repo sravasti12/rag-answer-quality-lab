@@ -1,0 +1,4 @@
+experiment,strategy,chunk_size,overlap,top_k,questions,retrieval_questions,answered,judged_answers,expected_abstentions,invalid_outputs,hit_rate_at_k,recall_at_k,mrr_at_k,evidence_hit_rate_at_k,evidence_recall_at_k,faithfulness,answer_relevance,citation_correctness,answerable_coverage,correct_abstention_rate
+A,dense,300,50,5,40,32,32,32,8,8,1,0.9375,0.9270833333333334,0.40625,0.359375,0.21875,0.21875,0.21875,0.75,0
+B,dense,500,100,5,40,32,20,20,8,20,1,0.890625,0.9479166666666666,0.53125,0.46875,0.1,0.1,0.1,0.46875,0
+C,hybrid,500,100,5,40,32,30,30,8,10,0.96875,0.890625,0.90625,0.5625,0.515625,0.16666666666666666,0.16666666666666666,0.16666666666666666,0.75,0
