@@ -7,3 +7,6 @@ __pycache__/
 data/raw/
 data/processed/
 .test-tmp/
+.env
+.env.*
+.streamlit/secrets.toml

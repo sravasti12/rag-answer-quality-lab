@@ -15,9 +15,9 @@ The default strategy is hybrid with five retrieved passages. Use `--strategy den
 ## From question to answer
 
 1. The retriever returns ranked chunks and scores. If there are no hits, the pipeline abstains without querying Ollama.
-2. The pipeline sends the question and passage texts to Ollama with request-local source IDs. The instructions restrict the model to the evidence in those passages. Ollama's chat endpoint returns structured JSON with one or more source IDs for every claim. An empty claims list means the passages supplied insufficient evidence.
-3. The pipeline checks that each claim has text and references valid passages. It formats citation markers and resolves their metadata from retrieval. An invalid model response produces an abstention with no citations. Service errors exit with a diagnostic, allowing callers to distinguish an unavailable service from insufficient evidence.
+2. The pipeline sends the question and passages to Ollama with request-local source IDs. The model returns a structured evidence decision. When the passages are sufficient, it selects one to three verbatim excerpts and gives a source ID for each.
+3. The pipeline checks each excerpt against its cited passage and resolves citation metadata from retrieval. Insufficient evidence, ambiguity, invalid output, and the token limit have distinct abstention reasons. Service errors exit with a diagnostic.
 
-The JSON response has separate `answer`, `retrieved`, and `citations` fields plus `status` and `abstention_reason`. Every citation identifies the document and chunk and carries the original URL and PDF page when available. The Python entry point is `answer_question(question, retriever, model)`.
+The JSON response has separate `answer`, `retrieved`, and `citations` fields plus `status` and `abstention_reason`. Every citation identifies the document and chunk and carries the original URL and PDF page when available. The application entry point is `answer_with_evidence(question, retriever, model)`. The default generation limit is 256 tokens and can be changed with `--max-tokens`.
 
-A valid citation ID confirms that the passage was supplied to the model. Whether it actually supports the claim still depends on the model's judgment. Retrieval scores rank passages and do not provide a calibrated answer-confidence threshold. The tests exercise grounding behavior using deterministic mock responses and require no Ollama process or model download.
+An exact excerpt confirms where the wording came from. Its usefulness for the question still depends on the model's evidence decision. Retrieval scores rank passages and have different scales by strategy. Tests exercise the validation and abstention paths using deterministic mock responses.
